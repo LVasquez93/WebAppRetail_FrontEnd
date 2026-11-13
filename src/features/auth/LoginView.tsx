@@ -149,19 +149,19 @@ export const LoginView: React.FC = () => {
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => handleQuickLogin('LVASQUEZ', 'gerente123')}
+                onClick={() => handleQuickLogin('LVASQUEZ', 'Admin123')}
                 className="p-2 text-left bg-indigo-50/70 hover:bg-indigo-100/70 border border-indigo-200 rounded-lg transition-colors cursor-pointer"
               >
                 <div className="text-[11px] font-bold text-indigo-900">👔 Jefe Operaciones</div>
-                <div className="text-[10px] text-indigo-700">LVASQUEZ / gerente123</div>
+                <div className="text-[10px] text-indigo-700">LVASQUEZ / Admin123</div>
               </button>
               <button
                 type="button"
-                onClick={() => handleQuickLogin('VENTASSV001', 'ventas123')}
+                onClick={() => handleQuickLogin('LESQUIVEL', 'ventas123')}
                 className="p-2 text-left bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 rounded-lg transition-colors cursor-pointer"
               >
-                <div className="text-[11px] font-bold text-emerald-900">💼 Ventas01</div>
-                <div className="text-[10px] text-emerald-700">VENTASSV001 / ventas123</div>
+                <div className="text-[11px] font-bold text-emerald-900">💼 Agente de Ventas</div>
+                <div className="text-[10px] text-emerald-700">LESQUIVEL / ventas123</div>
               </button>
             </div>
           </div>
