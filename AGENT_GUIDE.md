@@ -7,7 +7,7 @@
 
 ## 1. Visión General del Dominio
 El frontend de **WebAppRetail** es una Single Page Application (SPA) moderna, responsiva y de alta velocidad diseñada para la gestión comercial y cotizaciones de equipos en **El Salvador**. Proporciona:
-1. **Emisión Reactiva de Cotizaciones**: Autocompletado inteligente de clientes y productos, cálculo instantáneo de impuestos (13% IVA), conversión legal de montos a letras y previsualización de PDF en tiempo real.
+1. **Emisión Reactiva de Cotizaciones**: Autocompletado inteligente de clientes y productos, cálculo instantáneo de impuestos (IVA y moneda configurables por sucursal), conversión legal de montos a letras y previsualización de PDF en tiempo real.
 2. **Aislamiento Multi-Sucursal**: Cambio dinámico entre sucursales para perfiles autorizados (`ADMIN`, `GERENTE`) y bloqueo estricto de sucursal asignada para vendedores (`VENTAS`).
 3. **Gestión de Catálogos e Importación por Lotes**: Tablas interactivas y asistentes para subir listas de clientes y equipos desde archivos CSV o copiando/pegando directamente desde Excel.
 4. **Seguridad y Control de Acceso (RBAC)**: Enrutamiento protegido, persistencia de sesión por token JWT y adaptación dinámica de la interfaz según los roles del usuario.
@@ -56,10 +56,16 @@ src/
 ├── components/
 │   ├── auth/
 │   │   └── ProtectedRoute.tsx         # Guardián de rutas por rol (requireAdmin, requireAdminOrGerente)
+│   ├── common/
+│   │   ├── TenantScopeFilter.tsx      # Selector centralizado de Empresa y Sucursal con gobernanza RBAC
+│   │   ├── useTenantScopeFilter.ts    # Hook de alcance multi-tenant para vistas y listados
+│   │   └── skeletons/
+│   │       └── TableSkeleton.tsx      # Esqueleto accesible para tablas (prevención de CLS)
 │   └── layout/
 │       ├── AppLayout.tsx              # Shell principal ERP: integra Sidebar, Header y ProfileModal
 │       ├── Sidebar.tsx                # Barra lateral vertical ERP (colapsable, drawer en móviles, categorizada)
 │       ├── Header.tsx                 # Barra superior limpia con selectores de contexto (Empresa y Sucursal)
+│       ├── Navbar.tsx                 # Barra de navegación auxiliar
 │       └── ProfileModal.tsx           # Modal de autogestión de perfil y credenciales del usuario en sesión
 │
 └── features/                          # Módulos de negocio desacoplados
@@ -67,7 +73,8 @@ src/
     │   └── DashboardView.tsx          # Panel principal interactivo con tarjetas de acceso adaptadas por RBAC
     │
     ├── auth/
-    │   └── LoginView.tsx              # Vista de autenticación y login con credenciales
+    │   ├── LoginView.tsx              # Vista de autenticación y login con credenciales
+    │   └── types/auth.types.ts        # Tipos de autenticación, usuario y roles
     │
     ├── rbac/                          # Módulo Roles y Permisos Dinámicos (RBAC)
     │   ├── RolesManagerView.tsx       # Doble vista: Permisos Especiales por Usuario y Matriz de Roles Base
@@ -84,6 +91,7 @@ src/
     │
     ├── catalogos/
     │   ├── types/catalogos.types.ts
+    │   ├── utils/csvImportUtils.ts    # Utilidades de parseo y plantillas CSV/Excel
     │   ├── CatalogosManagerView.tsx   # Orquestador del módulo de catálogos (aislado por empresa para Gerentes)
     │   └── components/
     │       ├── ClientesTable.tsx      # Tabla especializada de clientes
@@ -252,7 +260,7 @@ Para añadir un nuevo módulo al frontend:
    - `const { user } = useAuth();` para validar permisos.
 4. **Registrar Rutas y Navegación**:
    - Agregar la ruta en `App.tsx` envuelta en `<ProtectedRoute allowedRoles={['ROLE_ADMIN', ...]}>`.
-   - Agregar el enlace en `Navbar.tsx` con visibilidad condicional según el rol.
+   - Agregar el enlace en [`Sidebar.tsx`](file:///c:/Users/luizi/OneDrive/Escritorio/WebAppRetail_FrontEnd/src/components/layout/Sidebar.tsx) (dentro de `AppLayout.tsx`) con visibilidad condicional según el rol.
 5. **Verificación de Calidad**: Ejecutar siempre `npm run build` antes de realizar commit para asegurar **cero errores de TypeScript**.
 
 ---
